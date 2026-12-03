@@ -85,6 +85,7 @@ h2{margin:0;font-size:16px;line-height:1.35;letter-spacing:-.01em;overflow-wrap:
   if(n){q.value=n;run();}
   // 유입 채널(AI-51): ?src=yt|ig|clip. 탭 안에서는 유지하고, 채널별 링크(data-sub)가 있으면 바꿔 끼운다
   var ok=/^[a-z0-9_-]{1,12}$/,src=(qs.get('src')||'').toLowerCase();
+  if(!src&&/^ig/i.test(qs.get('utm_source')||''))src='ig'; // 인스타는 링크에 utm_source=ig 를 자동으로 붙인다
   try{if(ok.test(src))sessionStorage.setItem('src',src);else src=sessionStorage.getItem('src')||'';}catch(e){if(!ok.test(src))src='';}
   [].slice.call(document.querySelectorAll('a.btn')).forEach(function(a){
     if(src&&a.dataset.sub){try{var m=JSON.parse(a.dataset.sub);if(m[src])a.href=m[src];}catch(e){}}
